@@ -14,6 +14,8 @@ or serve the folder (`python3 -m http.server 4321`) and go to <http://localhost:
 | `privacy.html` / `privacy-de.html` | EN / DE | Privacy policy |
 | `support.html` / `support-de.html` | EN / DE | Support and FAQ |
 | `impressum.html` / `impressum-de.html` | EN / DE | Legal notice (§ 5 DDG) |
+| `changelog.html` / `changelog-de.html` | EN / DE | What's new — generated, see [Changelog](#changelog) |
+| `scripts/build-changelog.py` | — | Renders the app's `CHANGELOG.md` into the two changelog pages |
 | `assets/landing.css` | — | All shared styling, including the app screen mock-ups |
 | `assets/tailwind.css` | — | Generated Tailwind utilities — do not edit by hand |
 | `assets/fonts.css` | — | `@font-face` rules for the self-hosted fonts |
@@ -29,6 +31,29 @@ sentinel (cancelled out by a negative margin) that an `IntersectionObserver` wat
 it scrolls out of view the nav gets `.scrolled`, which fades in a soft gradient edge under
 the bar. That replaces a permanent 1px divider, so the separation only appears when content
 actually runs underneath. Keep the sentinel if you copy the nav to a new page.
+
+## Changelog
+
+The version history is **not written here**. Its single source is `CHANGELOG.md` in the app
+repo (`iOS/Games-Bucket-List`), which also feeds the App Store release notes and the in-app
+"What's New" popup. `scripts/build-changelog.py` reads that file and rewrites the part of
+`changelog.html` / `changelog-de.html` between `<!-- changelog:start -->` and
+`<!-- changelog:end -->`; head, nav and footer stay hand-written like every other page.
+
+After every App Store release:
+
+1. In the app repo's `CHANGELOG.md`, set the version to `` `released` `` and fill in
+   `Veröffentlicht: YYYY-MM-DD` with the actual release date (the App Store version history
+   shows it).
+2. Here, run `python3 scripts/build-changelog.py`, then commit and push the two pages.
+
+Only `released` entries with a date reach the site. `draft` and `historical` entries and the
+"Interne Quellen" notes never do. A `released` entry without a date or without German and
+English changes stops the script with an error. `python3 scripts/build-changelog.py --check`
+only reports whether the pages are current, which is handy before a push. If the app repo
+lives somewhere else, pass the path: `python3 scripts/build-changelog.py path/to/CHANGELOG.md`.
+
+The script uses Python's standard library only, so the site still has no build step.
 
 ## App screens
 
