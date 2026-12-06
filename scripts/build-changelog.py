@@ -134,7 +134,9 @@ def parse(text: str) -> list[Version]:
         elif line.startswith("#### "):
             flush()
             head = line[5:].strip().lower()
-            part = "summary" if head in ("kurzfassung", "summary") else "changes"
+            # Anything else (e.g. "Popup-Gruß") is app-only and never published.
+            part = {"kurzfassung": "summary", "summary": "summary",
+                    "änderungen": "changes", "changes": "changes"}.get(head)
         elif lang is None and (m := re.match(r"^- Status: `(\w+)`", line)):
             ver.status = m.group(1)
         elif lang is None and (m := re.match(r"^- Veröffentlicht: (\S+)", line)):
