@@ -287,6 +287,34 @@ a { color:inherit; text-decoration:none; }
 }
 .stat-tile { background:var(--surface); border:1px solid var(--stroke); border-radius:16px; padding:1rem; text-align:center; }
 
+/* ── AKTION ──
+   Zeitlich begrenztes Angebot über der Headline. Bleibt aus, bis das
+   Head-Script vor dem ersten Paint .promo-live setzt — ohne JavaScript und
+   nach dem Enddatum steht dort wieder die Eyebrow, die solange Platz macht. */
+.promo { display:none; }
+.promo-live .promo {
+  position:relative;
+  display:inline-flex; align-items:center; gap:.75rem;
+  padding:.4375rem 1rem .4375rem .4375rem; border-radius:18px;
+  background:color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border:1px solid color-mix(in srgb, var(--spark) 32%, transparent);
+  box-shadow:0 6px 22px color-mix(in srgb, var(--spark) 14%, transparent);
+  transition:transform .2s ease, border-color .2s ease;
+}
+.promo-live .promo + .eyebrow { display:none; }
+.promo-tag {
+  flex:none; display:grid; place-items:center;
+  min-width:3.25rem; height:2.5rem; padding:0 .5rem; border-radius:12px;
+  background:linear-gradient(135deg,#4F46E5,#D946EF); color:#fff;
+  font-family:Nunito,-apple-system,BlinkMacSystemFont,Inter,sans-serif;
+  font-size:.95rem; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+}
+.promo-copy { display:flex; flex-direction:column; line-height:1.3; }
+.promo-copy strong { font-size:.9rem; font-weight:700; color:var(--text-pri); }
+.promo-copy span { font-size:.75rem; font-weight:500; color:var(--text-sec); }
+.promo > .ico { width:1.05rem; height:1.05rem; flex:none; color:var(--accent); }
+
 /* ── DARK BAND (privacy / closing CTA) ── */
 .band { background:#140F33; color:#fff; }
 .dark .band { background:rgba(10,9,23,.62); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
@@ -445,7 +473,8 @@ a { color:inherit; text-decoration:none; }
   .btn-ghost:hover    { background:rgba(255,255,255,.24); }
   .btn-solid:hover    { transform:translateY(-2px); }
   .pbadge:hover       { transform:translateY(-1px); background:color-mix(in srgb, var(--accent) 10%, transparent); }
-  .card:hover         { transform:translateY(-3px); box-shadow:0 2px 4px rgba(16,16,32,.05), 0 16px 36px rgba(16,16,32,.10); }
+  .promo:hover        { transform:translateY(-1px); border-color:color-mix(in srgb, var(--spark) 60%, transparent); }
+  .card:hover        { transform:translateY(-3px); box-shadow:0 2px 4px rgba(16,16,32,.05), 0 16px 36px rgba(16,16,32,.10); }
   .dark .card:hover   { border-color:rgba(139,133,255,.28); box-shadow:0 14px 40px rgba(0,0,0,.5); }
   .hero-phone-3d:hover{ transform:rotateY(-7deg) rotateX(2deg) rotateZ(.5deg); }
   .doc a:hover        { text-decoration:underline; }
@@ -456,7 +485,7 @@ a { color:inherit; text-decoration:none; }
    Feedback gehört auf pointer-down, nicht auf den Klick. Steht nach dem
    Hover-Block, damit der Druck am Desktop den Lift überschreibt. */
 .btn-primary:active, .btn-outline:active, .btn-solid:active,
-.btn-ghost:active, .btn-nav:active, .pbadge:active {
+.btn-ghost:active, .btn-nav:active, .pbadge:active, .promo:active {
   transform:scale(.97);
   transition:transform 100ms ease-out;
 }
@@ -480,11 +509,12 @@ a, button { -webkit-tap-highlight-color:transparent; }
   .hero-phone-3d             { transition:none; }
   .reveal                    { transition:opacity 200ms ease; transform:none; }
   .reveal:not(.in)           { transform:none; }
-  .card, .btn-primary, .btn-outline, .btn-nav, .btn-solid, .pbadge {
+  .card, .btn-primary, .btn-outline, .btn-nav, .btn-solid, .pbadge, .promo-live .promo {
     transition:background .2s ease, border-color .2s ease, box-shadow .2s ease;
   }
+  .promo:hover { transform:none; }
   .btn-primary:active, .btn-outline:active, .btn-solid:active,
-  .btn-ghost:active, .btn-nav:active, .pbadge:active, .icon-btn:active {
+  .btn-ghost:active, .btn-nav:active, .pbadge:active, .promo:active, .icon-btn:active {
     transform:none; background-color:var(--surf-strong);
   }
   html { scroll-behavior:auto; }

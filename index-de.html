@@ -23,13 +23,18 @@
       if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
       }
+      /* Aktion Pro-Jahresabo −50 %: läuft bis einschließlich 24.12.2026, deutsche Zeit.
+         Hier statt am Seitenende, damit beim Einblenden nichts nachrutscht. */
+      if (Date.now() < Date.parse('2026-12-25T00:00:00+01:00')) {
+        document.documentElement.classList.add('promo-live');
+      }
     })();
   </script>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/fonts.css?v=1">
-  <link rel="stylesheet" href="assets/landing.css?v=13">
+  <link rel="stylesheet" href="assets/landing.css?v=14">
   <link rel="stylesheet" href="assets/tailwind.css?v=1">
 </head>
 <body class="min-h-screen flex flex-col">
@@ -71,6 +76,13 @@
 
     <div class="max-w-6xl mx-auto px-6 pt-14 pb-16 sm:pt-20 sm:pb-24 grid lg:grid-cols-[1.05fr_.95fr] gap-14 items-center relative">
       <div>
+        <!-- Aktion bis 24.12.2026: das Enddatum steht im Head-Script. Danach diesen Link,
+             das Head-Script-if und den AKTION-Block in landing.css löschen. -->
+        <a href="https://apps.apple.com/de/app/games-bucket-list/id6799535208" target="_blank" rel="noopener" class="promo mb-6">
+          <span class="promo-tag">−50 %</span>
+          <span class="promo-copy"><strong>Pro-Jahresabo, halber Preis</strong><span>Nur bis 24.&nbsp;Dezember</span></span>
+          <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
         <p class="eyebrow flex items-center gap-2 mb-5">
           <svg class="ico ico-eyebrow" aria-hidden="true"><use href="#i-sparkle"/></svg>
           iPhone &amp; iPad · Jetzt im App Store
